@@ -6,66 +6,42 @@ and open the template in the editor.
 -->
 <html lang="en">
     <head>
-        <title>Playground</title>
+        <title>Rerum Playground</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="./js/index.js" type="module"></script>
+        <script src="./js/features/playground.js" type="module"></script>
+        <link rel="stylesheet" href="./css/playground.css">
+        <link rel="stylesheet" href="./css/index.css">
         <link rel="stylesheet" href="https://unpkg.com/chota@latest">
-        <style>
-            .thumb img{
-                max-height: 250px;
-                max-width: 250px;
-            }
-            .thumb label{
-                font-size : 8pt;
-            }
-            .thumb figcaption{
-                font-size : 8pt;
-            }
-            .catalogEntry{
-                padding: 3px;
-                border : 3px solid black;
-                margin: 3px 0px;
-                text-align: center;
-                display: inline-block;
-            }
-            #tool_set{
-                padding : 2px;
-                margin : 1em 0px;
-            }
-            #interface_set{
-                padding : 2px;
-                margin : 1em 0px;
-            }
-            #technology_set{
-                padding: 2px;
-                margin: 1em 0px;
-            }
-            h4{
-                text-decoration: underline;
-            }
-        </style>
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
     </head>
+
     <body>
-        <header>THIS      IS      A       HEADER</header>
+        <div id="menu-placeholder"></div> 
+        <header>
+            <div class = "header">
+                <div class = "row">
+                    <button
+                        onclick="openCloseMenu()" 
+                        aria-label="Toggle Menu"
+                    >
+                        &#9776;
+                    </button>
+                    <img src="logo.png" alt="Rerum Playground">
+                </div>
+            </div>
+        </header>
+
         <div class="container">
-            <div id="intro">
-                Hello.  This is the RERUM playground.  Have fun, be safe, be friendly, follow curfew.  
-            </div>
-            <div id="tool_set">
-                <h4 title="Tools connected with the playground.  You may be directed to a different site."> Tools </h4>
-            </div>
-            <div id="interface_set">
-                <h4 title="Interfaces connected with the playground.  You may be directed to a different site."> Interfaces </h4>
-                <a class="catalogEntry"> <div class="thumbLabel">None</div> <img class="thumb" src="https://i0.wp.com/sharetraveler.com/wp-content/uploads/2015/06/sad-face.jpg?ssl=1"> <div class="thumbDescription">We are working on it.  Check back soon!</div> </a>
-            </div>
-            <div id="technology_set">
-                <h4 title="Technologies connected with the playground.  You may be directed to a different site."> Technologies </h4>
-                <a class="catalogEntry"> <div class="thumbLabel">None</div> <img class="thumb" src="https://i0.wp.com/sharetraveler.com/wp-content/uploads/2015/06/sad-face.jpg?ssl=1"> <div class="thumbDescription">We are working on it.  Check back soon!</div> </a>
+            <div class = "placeholder" style="height: 50px;"></div>
+
+            <div id="content">
+                <h2>Welcome to the RERUM Playground</h2>
+                <p>This is a space for experimenting with various tools for interacting with RERUM and linked data across the web. Feel free to explore and learn more about these tools.</p>
             </div>
         </div>
-        <footer>
-            THIS      IS        A          FOOTER
-        </footer>
-        <script src="./js/playground.js" type="module"></script>
+
+        <div id="footer-placeholder"></div>         
     </body>
 </html>
