@@ -3,17 +3,35 @@
  * There should be no functions or HTML template literals here.
  * 
  */
+import ToolsCatalog from './toolsCatalog.js';
+
 export default {
     URLS: {
         //TODO Bring in internal TT.  Register as a new application for RERUM dev.  
-        CREATE: "http://tinydev.rerum.io/app/create",
-        UPDATE: "http://tinydev.rerum.io/app/update",
-        PATCH: "http://tinydev.rerum.io/app/patch",
-        OVERWRITE: "http://tinydev.rerum.io/app/overwrite",
-        QUERY: "http://tinydev.rerum.io/app/query",
-        SINCE: "http://devstore.rerum.io/v1/since",
-        HISTORY: "http://devstore.rerum.io/v1/history"
+        CREATE: "https://tinydev.rerum.io/app/create",
+        UPDATE: "https://tinydev.rerum.io/app/update",
+        PATCH: "https://tinydev.rerum.io/app/patch",
+        OVERWRITE: "https://tinydev.rerum.io/app/overwrite",
+        QUERY: "https://tinydev.rerum.io/app/query",
+        SINCE: "https://devstore.rerum.io/v1/since",
+        HISTORY: "https://devstore.rerum.io/v1/history",
+        SEARCH_TEXT: "https://devstore.rerum.io/v1/api/search",
+        SEARCH_PHRASE: "https://devstore.rerum.io/v1/api/search/phrase"
     },
+    /** Max page size for RERUM search (API recommends ≤ 100). */
+    SEARCH_PAGE_LIMIT: 100,
+    /** Prevent burst submissions from repeatedly hammering search endpoints. */
+    SEARCH_COOLDOWN_MS: 500,
+    /** Cache repeated identical queries briefly to reduce expensive duplicate calls. */
+    SEARCH_CACHE_TTL_MS: 60_000,
+    /** Cap cache entries to prevent unbounded growth. */
+    SEARCH_CACHE_MAX_ENTRIES: 200,
+    /** Safety cap for page fetches per search request. */
+    SEARCH_MAX_PAGES: 50,
+    /** Guardrail for very long search inputs. */
+    SEARCH_MAX_QUERY_LENGTH: 512,
+    /** Optional verbose search logs (best used only in local development). */
+    SEARCH_DEBUG: false,
     EVENTS: {
         CREATED: "created",
         UPDATED: "updated",
@@ -38,12 +56,7 @@ export default {
     //Then just adding one of these things to the repos will make it show up in the playground.  Just a thought for now. 
     TOOLS:{
         id : "tool_set",
-        catalog : [
-            {"label":"Example A", "icon":"https://iconsplace.com/wp-content/uploads/_icons/ffc0cb/256/png/letter-a-icon-12-256.png", "view":"https://thehabes.github.io/playground_create/create.html", "description" : "Lorem Ipsem" },
-            {"label":"Example B", "icon":"https://images.clipartlogo.com/files/istock/previews/9099/90999371-b-letter-icon-in-circle-with-speed-line.jpg", "view":"https://thehabes.github.io/playground_create/view_B.html", "description" : "Epsom Saltum" },
-            {"label":"Example C", "icon":"https://cdn2.iconfinder.com/data/icons/letters-and-numbers-1/32/lowercase_letter_c_red-512.png", "view":"https://thehabes.github.io/playground_create/view_C.html", "description" : "If they could SEE me now..." },
-            {"label":"RERUM Geolocator", "icon":"http://geo.rerum.io/geolocate/images/earth.gif", "view":"http://geo.rerum.io/geolocate/annotate.html", "description" : "A water bear that knows where it is." }
-        ]
+        catalog : ToolsCatalog // importing the tool catalog from toolsCatalog.js
     },
 
     // What are these here for? Do the users know about these?
